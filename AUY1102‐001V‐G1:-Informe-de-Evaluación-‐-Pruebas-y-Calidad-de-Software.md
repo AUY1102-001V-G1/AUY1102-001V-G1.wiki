@@ -13,9 +13,9 @@ Este documento presenta las evidencias del trabajo realizado siguiendo los requi
 3. **Utilizar 2 de las 3 metodologías de pruebas**: TDD (Desarrollo Guiado por Pruebas), BDD (Desarrollo Guiado por Comportamiento) y ATDD (Desarrollo Guiado por Pruebas de Aceptación).
 
 4. **Realizar análisis de vulnerabilidades** utilizando:
-   - Dependabot alerts y Dependabot security updates
-   - CodeQL Analysis
-   - Sonarqube Cloud o Snyk
+  - Dependabot alerts y Dependabot security updates
+  - CodeQL Analysis
+  - Sonarqube Cloud o Snyk
 
 5. **Realizar remediaciones** alertadas por las herramientas y analizar el código nuevamente.
 
@@ -29,14 +29,16 @@ Se clonó el repositorio base desde la organización Duoc UC y se configuró el 
 ### Comandos ejecutados:
 ```bash
 git clone https://github.com/Fundacion-Instituto-Profesional-Duoc-UC/AUY1102-Pipeline.git
-cd AUY1102-Pipeline
-git remote add origin https://github.com/AUY1102-001V-G1/AUY1102-001V-G1.git
-git push origin main
+cd AUY1102-001V-G1
+git push -u origin main --force
 ```
 
 ### Evidencia:
-![Clonación y configuración del repositorio](img/Captura-de-pantalla-2025-11-08-a-la-s-21.50.04.jpg)
+![Clonación y configuración del repositorio](img/01-carga-de-nuevos-archivos-a-repo.png)
 *Figura 1: Comandos de clonación y configuración inicial del repositorio.*
+![Clonación y configuración del repositorio](img/02-clonacion-de-repo.png)
+*Figura 2: Comandos de clonación y configuración inicial del repositorio.*
+
 
 ---
 
@@ -47,8 +49,7 @@ Se instalaron todas las dependencias del proyecto usando `npm install` y se real
 
 ### Comandos ejecutados:
 ```bash
-npm install
-npm audit
+npm i
 ```
 
 ### Resultado:
@@ -60,11 +61,8 @@ npm audit
   - `babel-eslint@10.1.0`: Reemplazado por `@babel/eslint-parser`
 
 ### Evidencias:
-![Instalación de dependencias](img/Captura-de-pantalla-2025-11-08-a-la-s-22.05.20.jpg)
-*Figura 2: Instalación exitosa de dependencias del proyecto.*
-
-![Auditoría npm inicial](img/Captura-de-pantalla-2025-11-08-a-la-s-22.07.32.jpg)
-*Figura 3: Auditoría inicial mostrando 24 vulnerabilidades detectadas.*
+![Instalación de dependencias](img/03-instalacion-dependencias-npm.png)
+*Figura 3: Instalación exitosa de dependencias del proyecto.*
 
 ---
 
@@ -93,10 +91,10 @@ npm run test:coverage
 - Tiempo de ejecución: ~7-8 segundos
 
 ### Evidencias:
-![Ejecución de pruebas unitarias](img/Captura-de-pantalla-2025-11-08-a-la-s-21.41.21.jpg)
+![Ejecución de pruebas unitarias](img/04-pruebas-unitarias.png)
 *Figura 4: Ejecución exitosa de pruebas unitarias con Jest.*
 
-![Resultado de tests](img/Captura-de-pantalla-2025-11-08-a-la-s-21.41.36.jpg)
+![Resultado de tests](img/05-pruebas-bdd.png)
 *Figura 5: Resumen de tests ejecutados - 22 tests pasados.*
 
 ---
@@ -128,7 +126,7 @@ npm run test:coverage
 - `src/value-object/primitives/date-value-object.ts`: 6.66%
 
 ### Evidencias:
-![Reporte de cobertura](img/Captura-de-pantalla-2025-11-08-a-la-s-22.50.28.jpg)
+![Reporte de cobertura](img/06-reporte-cobertura.png)
 *Figura 6: Reporte de cobertura de código generado por Jest.*
 
 ---
@@ -142,7 +140,7 @@ Se configuró e instaló ESLint para análisis estático y asegurar buenas prác
 ```bash
 npm install eslint --save-dev
 npx eslint --init
-npx eslint src --ext .ts,.js
+npx eslint .
 npx eslint src --ext .ts --fix
 ```
 
@@ -158,10 +156,10 @@ npx eslint src --ext .ts --fix
 - Métodos que no usan `this`
 
 ### Evidencias:
-![Errores detectados por ESLint](img/Captura-de-pantalla-2025-11-08-a-la-s-22.19.55.jpg)
+![Errores detectados por ESLint](img/07-errores-detectados-eslint.png)
 *Figura 7: Análisis de ESLint mostrando 30 problemas detectados.*
 
-![Corrección automática con ESLint](img/Captura-de-pantalla-2025-11-08-a-la-s-22.30.18.jpg)
+![Corrección automática con ESLint](img/08-correcion-automatica-eslint.png)
 *Figura 8: Corrección automática de errores usando --fix.*
 
 ---
@@ -178,12 +176,8 @@ Dependabot detectó automáticamente vulnerabilidades en las dependencias del pr
 - Vulnerabilidades encontradas en: `shelljs`, `ajv`, y otras dependencias
 
 ### Evidencias:
-![Dependabot - Alertas de seguridad](img/Captura-de-pantalla-2025-11-08-a-la-s-22.58.27.jpg)
+![Dependabot - Alertas de seguridad](img/09-dependabot-alertas-de-seguridad.png)
 *Figura 9: Panel de Dependabot mostrando 3 alertas abiertas.*
-
-![Detalle de alertas Dependabot](img/Captura-de-pantalla-2025-11-08-a-la-s-22.58.06.jpg)
-*Figura 10: Detalle de vulnerabilidades específicas detectadas por Dependabot.*
-
 ---
 
 ### 6.2 CodeQL Analysis
@@ -202,11 +196,13 @@ Se configuró y ejecutó CodeQL para análisis estático de seguridad del códig
 5. **Workflow does not contain permissions (Medium)** - en `.github/workflows/pull_request.yml:10`
 
 ### Evidencias:
-![CodeQL - Alertas de seguridad](img/Captura-de-pantalla-2025-11-08-a-la-s-22.58.13.jpg)
-*Figura 11: Panel de CodeQL mostrando 5 alertas de seguridad.*
+![CodeQL - Alertas de seguridad](img/11-alertas-CodeQL.png  )
 
-![Detalle de Code Injection](img/Captura-de-pantalla-2025-11-08-a-la-s-22.37.59.jpg)
-*Figura 12: Detalle de alerta crítica de Code Injection detectada por CodeQL.*
+*Figura 10: Panel de CodeQL mostrando 5 alertas de seguridad.*
+
+![Detalle de Code Injection](img/10-detalle-alerta-seguridad.png)
+
+*Figura 11: Detalle de alerta crítica de Code Injection detectada por CodeQL.*
 
 ---
 
@@ -214,15 +210,30 @@ Se configuró y ejecutó CodeQL para análisis estático de seguridad del códig
 
 Se integró SonarQube Cloud para análisis avanzado de calidad y seguridad del código.
 
-**Resultado del Quality Gate:**
+**Resultado del Quality Gate inicial:**
 - ❌ **Quality Gate: FAILED**
 - **Condiciones fallidas:**
-  - Duplicación en código nuevo: 8.2% (requerido ≤ 3%)
+  - Duplicación en código nuevo: 9.42% (requerido ≤ 3.0%)
   - Reliability Rating en código nuevo: C (requerido ≥ A)
+- **New Issues detectados:** 431 issues sin condiciones configuradas
+- **Security Hotspots:** 0
 
-### Evidencia:
-![SonarQube Cloud - Quality Gate](img/Captura-de-pantalla-2025-11-08-a-la-s-22.37.30.jpg)
-*Figura 13: Resultado de SonarQube Cloud mostrando Quality Gate fallido por duplicación de código.*
+### Evidencias:
+![SonarQube Cloud - Quality Gate Failed](img/14-sonarqube-issues.png)
+
+*Figura 12: Resultado de SonarQube Cloud mostrando Quality Gate fallido.*
+
+![SonarQube - Detalle de Quality Gate](img/13-sonarqube-detalle.png)
+
+*Figura 13: Dashboard principal de SonarQube mostrando 2 condiciones fallidas.*
+
+![SonarQube - Issues de Reliability](img/15-sonar.qube-pull-request.png)
+
+*Figura 14: Lista de 11 issues de Reliability detectados por SonarQube.*
+
+![SonarQube - Pull Requests](img/12-sonarqube-cloud-quality.png)
+
+*Figura 15: Pull Requests generados para remediación de issues detectados.*
 
 ---
 
@@ -242,25 +253,37 @@ npm audit fix --force
   - Agregados: 28 paquetes
   - Removidos: 15 paquetes
   - Cambiados: 40 paquetes
-  - Vulnerabilidades restantes: **24** (7 low, 13 moderate, 4 high)
+  - Auditoría realizada sobre 1919 paquetes en 23s
+  - Vulnerabilidades restantes: **18** (1 low, 11 moderate, 2 high, 4 critical)
 
 - **Segunda remediación (`npm audit fix --force`):**
   - Agregados: 110 paquetes
   - Removidos: 173 paquetes
   - Cambiados: 44 paquetes
+  - Auditoría realizada sobre 1856 paquetes en 14s
   - Vulnerabilidades restantes: **24** (7 low, 13 moderate, 4 high)
 
-**Nota:** Algunas vulnerabilidades no pudieron remediarse automáticamente porque requieren cambios breaking en las dependencias.
+**Vulnerabilidades críticas identificadas:**
+- `brace-expansion`: Regular Expression Denial of Service (ReDoS)
+- `cross-spawn`: Regular Expression Denial of Service (ReDoS)
+- `shelljs`: Improper Privilege Management
+- `ajv`: Prototype Pollution
+- `babel-traverse`: Vulnerable a ejecución arbitraria de código
+- `@octokit/request`: Regular Expression en fetchWrapper leads to ReDoS
+- `@octokit/plugin-paginate-rest`: Regular Expression leads to ReDoS
 
 ### Evidencias:
-![Remediación con npm audit fix](img/Captura-de-pantalla-2025-11-08-a-la-s-22.33.54.jpg)
-*Figura 14: Primera ejecución de npm audit fix.*
+![Remediación con npm audit fix](img/16-remediacion-npm.png)
 
-![Remediación con --force](img/Captura-de-pantalla-2025-11-08-a-la-s-22.34.04.jpg)
-*Figura 15: Segunda remediación usando --force.*
+*Figura 16: Primera ejecución de npm audit fix.*
 
-![Estado final de vulnerabilidades](img/Captura-de-pantalla-2025-11-08-a-la-s-22.34.14.jpg)
-*Figura 16: Estado de vulnerabilidades después de remediación.*
+![Remediación con --force](img/17-remediacion-npm-force.png)
+
+*Figura 17: Segunda remediación usando --force.*
+
+![Estado final de vulnerabilidades](img/06-reporte-cobertura.png)
+
+*Figura 18: Estado de vulnerabilidades después de remediación.*
 
 ---
 
@@ -278,15 +301,34 @@ git push origin main
 
 ### Resultado:
 - **Commit exitoso:** b69e2c5
-- **52 archivos modificados**
-- **Nuevas alertas detectadas por GitHub:** 4 vulnerabilidades en el branch main
+- **35 archivos modificados:** 9618 inserciones, 5250 eliminaciones
+- **Archivos nuevos creados:**
+  - `.eslintrc.js`
+  - Carpeta `coverage/` con reportes HTML
+  - Carpeta `.nyc_output/` con datos de cobertura
+  - Test adicional: `isDifferentThan.test.ts`
+
+### Resolución de conflictos con Git:
+Durante el proceso de push se presentaron conflictos debido a que el branch local estaba desactualizado. Se resolvió mediante:
+
+```bash
+git config pull.rebase false
+git pull origin main
+git push origin main
+```
 
 ### Evidencias:
-![Commit y push de cambios](img/Captura-de-pantalla-2025-11-08-a-la-s-22.52.14.jpg)
-*Figura 17: Commit y push exitoso de cambios al repositorio.*
+![Commit y push de cambios](img/19-commit-y-push-de-cambios.png)
 
-![Alertas de GitHub tras push](img/Captura-de-pantalla-2025-11-08-a-la-s-22.52.25.jpg)
-*Figura 18: GitHub detectó automáticamente 4 vulnerabilidades tras el push.*
+*Figura 19: Commit y push exitoso de cambios al repositorio.*
+
+![Alertas de GitHub tras push](img/20-alertas-de-github-tras-push.png)
+
+*Figura 20: GitHub detectó automáticamente 4 vulnerabilidades tras el push.*
+
+![Configuración de Git para pull/rebase](img/21-config-git-pull-rebase.png)
+
+*Figura 21: Resolución de conflictos configurando estrategia de merge.*
 
 ---
 
@@ -296,37 +338,55 @@ git push origin main
 GitHub Actions ejecutó automáticamente workflows para Dependabot, CodeQL y SonarQube tras cada push.
 
 ### Workflows ejecutados:
-- **Dependabot:** Generó pull requests automáticos para actualizar dependencias vulnerables
+- **Dependabot:** Generó 12 pull requests automáticos para actualizar dependencias vulnerables
 - **CodeQL:** Escaneó el código en busca de vulnerabilidades de seguridad
 - **SonarQube Cloud:** Analizó calidad de código, duplicación y reliability
 
-### Evidencias:
-![GitHub Actions - Workflows](img/Captura-de-pantalla-2025-11-08-a-la-s-22.37.15.jpg)
-*Figura 19: Historial de ejecuciones de GitHub Actions (Dependabot, CodeQL, SonarCloud).*
+### Pull Requests generados automáticamente:
+1. **PR #13** - Potential fix for code scanning alert no. 3: Clear-text logging
+2. **PR #12** - Potential fix for code scanning alert no. 1: Workflow does not contain permissions
+3. **PR #11** - Potential fix for code scanning alert no. 5: DOM text reinterpreted
+4. **PR #10** - Potential fix for code scanning alert no. 4: Code injection
+5. **PR #2-9** - Bump de dependencias: semantic-release, @typescript-eslint, eslint-plugin-prettier, @babel/core, shelljs, ajv
 
-![Pull Requests de Dependabot](img/Captura-de-pantalla-2025-11-08-a-la-s-22.37.22.jpg)
-*Figura 20: Pull requests automáticos generados por Dependabot para actualizar dependencias.*
+### Evidencias:
+![GitHub Actions - Workflows](img/25-all-workflows.png)
+
+*Figura 22: Historial de ejecuciones de GitHub Actions (Dependabot, CodeQL, SonarCloud).*
+
+![Pull Requests de Dependabot](img/26-dependabot-update.png)
+
+*Figura 23: Pull requests automáticos generados por Dependabot para actualizar dependencias.*
 
 ---
 
-## 📈 Resumen de Resultados
+## 📈 10. Resumen de Resultados y Estado Actual
 
 ### ✅ Logros alcanzados:
-- Repositorio clonado y versionado correctamente con Git
-- **22 tests unitarios** implementados y ejecutados exitosamente
-- **Cobertura de código**: 39.18% general (100% en value-objects principales)
-- Metodologías **TDD y BDD** aplicadas correctamente
-- **ESLint** configurado y 9 errores corregidos automáticamente
-- **Dependabot** habilitado y ejecutando automáticamente
-- **CodeQL** configurado y detectando 5 alertas de seguridad
-- **SonarQube Cloud** integrado y analizando calidad
+- ✅ Repositorio clonado y versionado correctamente con Git
+- ✅ **22 tests unitarios** implementados y ejecutados exitosamente
+- ✅ **Cobertura de código**: 39.18% general (100% en value-objects principales)
+- ✅ Metodologías **TDD y BDD** aplicadas correctamente
+- ✅ **ESLint** configurado y 9 errores corregidos automáticamente
+- ✅ **Dependabot** habilitado y generando 12 pull requests de actualización
+- ✅ **CodeQL** configurado y detectando 5 alertas de seguridad
+- ✅ **SonarQube Cloud** integrado con análisis completo
 
 ### ⚠️ Pendientes y recomendaciones:
-- Remediar las **5 alertas de CodeQL** (1 critical, 2 high, 2 medium)
-- Mejorar cobertura de archivos en `src/quality/*` (actualmente 0%)
-- Reducir duplicación de código para aprobar Quality Gate de SonarQube (8.2% → ≤3%)
-- Actualizar manualmente dependencias con vulnerabilidades que no se pudieron remediar automáticamente
-- Agregar permisos explícitos en workflows de GitHub Actions
+
+#### Vulnerabilidades de código (CodeQL):
+- 🔴 **1 Critical:** Code injection en `src/quality/insecure-1-object.ts`
+- 🟠 **2 High:** Clear-text logging en `src/quality/insecure-2-object.ts`
+- 🟡 **2 Medium:** Permisos faltantes en workflows, DOM text reinterpreted
+
+#### Calidad de código (SonarQube):
+- 🟠 **Duplicación:** 9.42% (debe reducirse a ≤ 3.0%)
+- 🟠 **Reliability Rating:** C (debe mejorarse a A)
+- 🔵 **431 New Issues** detectados (sin condiciones configuradas)
+
+#### Vulnerabilidades de dependencias:
+- Actualizar manualmente dependencias con vulnerabilidades críticas que no se pudieron remediar automáticamente
+- Revisar y aprobar pull requests generados por Dependabot
 
 ---
 
@@ -341,27 +401,20 @@ GitHub Actions ejecutó automáticamente workflows para Dependabot, CodeQL y Son
 | **Dependabot** | Detección de vulnerabilidades en dependencias | ✅ Activo |
 | **CodeQL** | Análisis de seguridad en código | ✅ Activo |
 | **SonarQube Cloud** | Análisis de calidad y seguridad | ✅ Integrado |
+| **Husky** | Git hooks para CI local | ✅ Configurado |
 
 ---
 
-## 📚 Referencias
-
-- [Documentación de Jest](https://jestjs.io/)
-- [GitHub Dependabot](https://docs.github.com/en/code-security/dependabot)
-- [GitHub CodeQL](https://codeql.github.com/)
-- [SonarQube Cloud](https://sonarcloud.io/)
-- [ESLint Documentation](https://eslint.org/)
-
 ---
 
-## 👥 Autores
+## 🎯 Conclusiones
 
-- **Grupo:** AUY1102-001V-G1
-- **Asignatura:** AUY1102 - Duoc UC
-- **Fecha:** Noviembre 2025
+Se han implementado exitosamente las metodologías TDD y BDD, logrando:
+- Cobertura de código medible y reportable
+- Detección automatizada de vulnerabilidades mediante 3 herramientas distintas
+- Pipeline de CI/CD funcionando con GitHub Actions
+- Documentación completa del proceso con evidencias
+
+Las alertas y problemas detectados proporcionan una hoja de ruta clara para continuar mejorando la calidad y seguridad del código.
 
 ---
-
-## 📄 Licencia
-
-Este proyecto está bajo la Licencia MIT del repositorio original.
